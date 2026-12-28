@@ -1,0 +1,50 @@
+# 기본 이미지 출처
+
+모두 Wikimedia Commons의 CC0 또는 퍼블릭 도메인 이미지입니다. (2026-12-28 확인)
+
+- mackerel.jpg: https://commons.wikimedia.org/wiki/File:Frozen_fresh_mackerel.jpg
+- shrimp.jpg: https://commons.wikimedia.org/wiki/File:Frozen_raw_shrimps.jpg
+- hairtail.jpg: https://commons.wikimedia.org/wiki/File:Trichiurus_lepturus_FishMarketInTokyo.JPG
+- abalone.jpg: https://commons.wikimedia.org/wiki/File:Haliotis_rufescens_22a.jpg
+- crab.jpg: https://commons.wikimedia.org/wiki/File:Crabs_for_Sale_(Unsplash).jpg
+- oyster.jpg: https://commons.wikimedia.org/wiki/File:Oysters_-_Auckland%2C_New_Zealand.jpg
+- squid.jpg: https://commons.wikimedia.org/wiki/File:Drying_squid_at_Daepo_Port_02.jpg
+- clam.jpg: https://commons.wikimedia.org/wiki/File:Flower_clams.jpg
+- chair.jpg: https://commons.wikimedia.org/wiki/File:HK_Ikea_furniture_wooden_chairs_seats_August_2024_002.jpg
+- sofa.jpg: https://commons.wikimedia.org/wiki/File:Sofa_MET_DP171097.jpg
+- desk.jpg: https://commons.wikimedia.org/wiki/File:Desk-office-table-cupboard.png
+- bag.jpg: https://commons.wikimedia.org/wiki/File:1935-45_Prada_handbag%2C_tooled_and_gilded_leather_02.jpg
+- watch.jpg: https://commons.wikimedia.org/wiki/File:Fashion-wristwatch-time-watch_(24217032812).jpg
+- guitar.jpg: https://commons.wikimedia.org/wiki/File:Fender_California_Series_Acoustic_Guitar_(serial_no._CSC10001615)_(2018-04-26_13.21.46_Piqsels.com_id_olkmb).jpg
+- plant.jpg: https://commons.wikimedia.org/wiki/File:Schefflera_'Gold_Capella'_houseplant.jpg
+- toy.jpg: https://commons.wikimedia.org/wiki/File:Teddy_bear_toys_collection.jpg
+- book.jpg: https://commons.wikimedia.org/wiki/File:Old_Books_01.JPG
+- clothes.jpg: https://commons.wikimedia.org/wiki/File:Jean_jacket.jpg
+- tv.jpg: https://commons.wikimedia.org/wiki/File:Ecran_plat.jpg
+- monitor.jpg: https://commons.wikimedia.org/wiki/File:Computer_monitor.jpg
+- fridge.jpg: https://commons.wikimedia.org/wiki/File:Newly_renovated_kitchen_with_cabinets_refrigerator_stove_and_hardwood_floor.jpg
+- washer.jpg: https://commons.wikimedia.org/wiki/File:Laundry_room_in_apartment_building.png
+- game.jpg: https://commons.wikimedia.org/wiki/File:N64-Console-Set.png
+- cup.jpg: https://commons.wikimedia.org/wiki/File:PlainMug.jpg
+- lamp.jpg: https://commons.wikimedia.org/wiki/File:MarsPerSundstedtAteljeLyktan.png
+- car.jpg: https://commons.wikimedia.org/wiki/File:A_gold_Mini_car%2C_parked_in_central_London.jpg
+- fruit.jpg: https://commons.wikimedia.org/wiki/File:Fresh_fruit_for_sale_at_the_markets_outside_the_Supersam_shopping_centre_in_Katowice_01.jpg
+- vegetable.jpg: https://commons.wikimedia.org/wiki/File:Box_of_fresh_vegetables.png
+- dog.jpg: https://commons.wikimedia.org/wiki/File:Sunny_the_German_Shepherd_puppy_(2009).jpg
+- cat.jpg: https://commons.wikimedia.org/wiki/File:Domestic_shorthair_cat_portrait_in_grass.jpg
+- shoes.jpg: https://commons.wikimedia.org/wiki/File:New_Balance_480.jpg
+- laptop.jpg: https://commons.wikimedia.org/wiki/File:A_laptop_on_the_wooden_table_(2%2C_Pixabay).jpg
+- phone.jpg: https://commons.wikimedia.org/wiki/File:Smartphone_display_screen.jpg
+- headphones.jpg: https://commons.wikimedia.org/wiki/File:Headphones_on_white_background.jpg
+- cosmetics.jpg: https://commons.wikimedia.org/wiki/File:Cosmetics-1078712_1280.jpg
+- ball.jpg: https://commons.wikimedia.org/wiki/File:Soccer_ball_on_ground.jpg
+- piano.jpg: https://commons.wikimedia.org/wiki/File:Monarch_Upright_Piano.jpg
+- tent.jpg: https://commons.wikimedia.org/wiki/File:Camping_tent_on_tarp.jpg
+- people.jpg: https://commons.wikimedia.org/wiki/File:People_Group_Silhouette_Sunset_(Unsplash).jpg
+- bed.jpg: https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_2.jpg
+- etc.jpg: https://commons.wikimedia.org/wiki/File:A1A_Scenic_and_Historic_Coastal_Byway_-_Community_Yard_Sale_on_Florida's_A1A_-_NARA_-_7716672.jpg
+- meat.jpg: Wikimedia Commons, Hayaco Barbecue Restaurant raw beef n pork slices September 2025 N13P 02
+- bicycle.jpg, camera.jpg: 연습용 글에 올린 것과 같은 Wikimedia Commons 무료 이미지
+- tiger.jpg: https://commons.wikimedia.org/wiki/File:Tiger_berlin-3.jpg
+- rabbit.jpg: https://commons.wikimedia.org/wiki/File:Pet_rabbit_white_2009.JPG
+- hamster.jpg: https://commons.wikimedia.org/wiki/File:Hamster_in_the_yard.jpg

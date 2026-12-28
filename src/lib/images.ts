@@ -4,6 +4,8 @@ export const MAX_PHOTOS = 5;
 
 // 저장된 경로를 화면에 보여줄 수 있는 주소로 바꿉니다.
 export function imageUrl(path: string) {
+  // 기본 이미지는 우리 사이트의 public/defaults 폴더에 있습니다.
+  if (path.startsWith("/defaults/")) return path;
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${IMAGE_BUCKET}/${path}`;
 }
 

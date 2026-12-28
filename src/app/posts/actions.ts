@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createAiImage } from "@/lib/ai-image";
 import { IMAGE_BUCKET, MAX_PHOTOS } from "@/lib/images";
+import { categoryOf, hasMatchingImage } from "@/lib/item-kinds";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
 
@@ -106,7 +107,12 @@ export async function createPost(
   // 글쓴이(author_id)는 DB가 로그인 정보를 보고 직접 채웁니다.
   const { data, error: dbError } = await supabase
     .from("posts")
-    .insert({ ...values, price: Number(values.price), photos })
+    .insert({
+      ...values,
+      price: Number(values.price),
+      photos,
+      category: categoryOf(values.title),
+    })
     .select("id")
     .single();
 
@@ -115,8 +121,11 @@ export async function createPost(
     return { error: "글을 저장하지 못했습니다. 다시 시도해 주세요.", values };
   }
 
-  // 사진이 없으면 제목에 어울리는 그림을 만듭니다.
-  if (photos.length === 0) await attachAiImage(data.id, user.id, values.title);
+  // 사진이 없으면 제목에 맞는 기본 이미지가 보입니다. (lib/item-kinds.ts)
+  // 맞는 기본 이미지도 없을 때만 AI 그림을 만들어 봅니다.
+  if (photos.length === 0 && !hasMatchingImage(values.title)) {
+    await attachAiImage(data.id, user.id, values.title);
+  }
 
   revalidatePath("/", "layout");
   redirect(`/posts/${data.id}`);
@@ -149,15 +158,19 @@ export async function updatePost(
   // 찾지 못했다면 내 글이 아니거나 이미 지워진 글입니다.
   if (!before) return { error: "내가 쓴 글만 수정할 수 있습니다.", values };
 
-  // 진짜 사진이 생기면 AI 그림은 필요 없습니다.
+  // 진짜 사진이 생기거나, 바뀐 제목에 맞는 기본 이미지가 있으면 AI 그림은 필요 없습니다.
   const hasPhotos = photos.length > 0;
+  const titleChanged = before.title !== values.title;
+  const hasDefault = hasMatchingImage(values.title);
+  const dropAiImage = hasPhotos || (titleChanged && hasDefault);
   const { error: dbError } = await supabase
     .from("posts")
     .update({
       ...values,
       price: Number(values.price),
       photos,
-      ai_image: hasPhotos ? null : before.ai_image,
+      ai_image: dropAiImage ? null : before.ai_image,
+      category: categoryOf(values.title),
     })
     .eq("id", id)
     .eq("author_id", user.id);
@@ -167,15 +180,15 @@ export async function updatePost(
     return { error: "글을 수정하지 못했습니다. 다시 시도해 주세요.", values };
   }
 
-  // 사진이 없는데 그림도 없거나 제목이 바뀌었다면 그림을 새로 만듭니다.
+  // 보여줄 이미지가 없거나 제목이 바뀌었다면 그림을 새로 만듭니다.
   const needsAiImage =
-    !hasPhotos && (!before.ai_image || before.title !== values.title);
+    !hasPhotos && !hasDefault && (!before.ai_image || titleChanged);
   const replaced =
     needsAiImage && (await attachAiImage(id, user.id, values.title));
 
   await removeFiles([
     ...before.photos.filter((path: string) => !photos.includes(path)),
-    hasPhotos || replaced ? before.ai_image : null,
+    dropAiImage || replaced ? before.ai_image : null,
   ]);
 
   revalidatePath("/", "layout");

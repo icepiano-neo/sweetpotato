@@ -6,6 +6,7 @@ import { FreeBanner } from "@/components/free-badge";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { PostChats } from "@/components/post-chats";
 import { ViewCounter } from "@/components/view-counter";
+import { defaultImage } from "@/lib/item-kinds";
 import { formatDate, formatPrice, getPost } from "@/lib/posts";
 import { getCurrentUser } from "@/lib/supabase/user";
 
@@ -39,14 +40,18 @@ async function PostDetail({
           title={post.title}
         />
       ) : (
-        post.ai_image && (
-          <figure>
-            <PhotoGallery photos={[post.ai_image]} title={post.title} />
-            <figcaption className="mt-2 text-sm text-stone-500">
-              제목을 보고 AI가 그린 그림이에요. 실제 물건 사진이 아닙니다.
-            </figcaption>
-          </figure>
-        )
+        <figure>
+          <PhotoGallery
+            photos={[post.ai_image ?? defaultImage(post.title)]}
+            title={post.title}
+          />
+          <figcaption className="mt-2 text-sm text-stone-500">
+            {post.ai_image
+              ? "제목을 보고 AI가 그린 그림이에요."
+              : "제목을 보고 고른 참고용 이미지예요."}{" "}
+            실제 물건 사진이 아닙니다.
+          </figcaption>
+        </figure>
       )}
 
       <h1 className="mt-6 break-words text-2xl font-bold">{post.title}</h1>
@@ -77,6 +82,7 @@ async function PostDetail({
 
       <section className="mt-8 border-t border-stone-200 pt-6">
         <PostChats post={post} userId={user?.id} />
-      </section>    </article>
+      </section>
+    </article>
   );
 }

@@ -1,4 +1,5 @@
 import { io } from "next/cache";
+import type { Category } from "@/lib/item-kinds";
 import { createClient } from "@/lib/supabase/server";
 
 export type Post = {
@@ -9,15 +10,20 @@ export type Post = {
   description: string;
   photos: string[];
   ai_image: string | null;
+  category: Category;
   views: number;
   created_at: string;
 };
 
 const COLUMNS =
-  "id, author_id, title, price, description, photos, ai_image, views, created_at";
+  "id, author_id, title, price, description, photos, ai_image, category, views, created_at";
 
-// 최신 글 50개를 가져옵니다. 검색어가 있으면 제목에 들어 있는 글만 찾습니다.
-export async function getPosts(search = ""): Promise<Post[]> {
+// 최신 글 50개를 가져옵니다. 검색어가 있으면 제목에 들어 있는 글만,
+// 분류가 있으면 그 분류의 글만 찾습니다.
+export async function getPosts(
+  search = "",
+  category?: Category,
+): Promise<Post[]> {
   await io();
   const supabase = await createClient();
   let query = supabase
@@ -31,6 +37,7 @@ export async function getPosts(search = ""): Promise<Post[]> {
     // imatch: 대소문자를 구분하지 않고 찾기
     query = query.filter("title", "imatch", literal);
   }
+  if (category) query = query.eq("category", category);
   const { data, error } = await query;
 
   if (error) throw new Error(`거래글 목록을 불러오지 못했습니다: ${error.message}`);
