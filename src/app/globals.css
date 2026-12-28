@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* bg-brand, text-brand 처럼 쓸 수 있는 고구마색입니다. */
+@theme {
+  --color-brand: #8b3a62;
+  --color-brand-dark: #6f2c4d;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: #1c1917;
+}
