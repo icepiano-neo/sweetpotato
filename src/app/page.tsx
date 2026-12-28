@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { FreeBadge } from "@/components/free-badge";
 import { MarketStall } from "@/components/market-stall";
+import { SoldOverlay, StatusBadge } from "@/components/status-badge";
 import { imageUrl } from "@/lib/images";
 import {
   CATEGORIES,
@@ -150,7 +151,8 @@ async function PostList({ searchParams }: SearchProps) {
               <p className="mt-1 line-clamp-2 break-words text-sm text-stone-600">
                 {post.description}
               </p>
-              <p className="mt-1 font-bold">
+              <p className="mt-1 flex flex-wrap items-center gap-2 font-bold">
+                <StatusBadge status={post.status} />
                 {post.price === 0 ? "0원" : formatPrice(post.price)}
               </p>
               <p className="mt-1 text-sm text-stone-500">
@@ -188,6 +190,9 @@ function Thumbnail({ post }: { post: Post }) {
         <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1.5 py-0.5 text-xs text-white">
           {post.ai_image ? "AI 그림" : "참고용"}
         </span>
+      )}
+      {post.status === "sold" && (
+        <SoldOverlay className="text-2xl min-[30rem]:text-4xl" />
       )}
     </div>
   );

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createAiImage } from "@/lib/ai-image";
 import { IMAGE_BUCKET, MAX_PHOTOS } from "@/lib/images";
 import { categoryOf, hasMatchingImage } from "@/lib/item-kinds";
+import { isPostStatus, type PostStatus } from "@/lib/post-status";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUser } from "@/lib/supabase/user";
 
@@ -193,6 +194,39 @@ export async function updatePost(
 
   revalidatePath("/", "layout");
   redirect(`/posts/${id}`);
+}
+
+// U: 판매 상태 변경. 글쓴이만 바꿀 수 있습니다.
+export async function updatePostStatus(
+  id: number,
+  status: PostStatus,
+): Promise<{ error?: string }> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+
+  // 서버 함수는 누구나 부를 수 있으므로 들어온 값을 다시 확인합니다.
+  if (!Number.isSafeInteger(id) || !isPostStatus(status)) {
+    return { error: "판매 상태를 다시 골라 주세요." };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("posts")
+    .update({ status })
+    .eq("id", id)
+    .eq("author_id", user.id)
+    .select("id");
+
+  if (error) {
+    console.error("updatePostStatus", error);
+    return { error: "판매 상태를 바꾸지 못했습니다. 다시 시도해 주세요." };
+  }
+  if (data.length === 0) {
+    return { error: "내가 쓴 글만 판매 상태를 바꿀 수 있습니다." };
+  }
+
+  revalidatePath("/", "layout");
+  return {};
 }
 
 // 조회수 1 올리기. 로그인하지 않아도 셉니다.

@@ -2,15 +2,18 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { SoldOverlay } from "@/components/status-badge";
 import { imageUrl } from "@/lib/images";
 
 // 큰 사진 하나와, 눌러서 바꿀 수 있는 작은 사진들입니다.
 export function PhotoGallery({
   photos,
   title,
+  sold,
 }: {
   photos: string[];
   title: string;
+  sold: boolean;
 }) {
   const [selected, setSelected] = useState(0);
   const current = photos[selected] ?? photos[0];
@@ -27,6 +30,7 @@ export function PhotoGallery({
           sizes="(max-width: 672px) 100vw, 672px"
           className="object-contain"
         />
+        {sold && <SoldOverlay className="text-5xl sm:text-7xl" />}
       </div>
 
       {photos.length > 1 && (

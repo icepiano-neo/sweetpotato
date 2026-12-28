@@ -1,5 +1,6 @@
 import { io } from "next/cache";
 import type { Category } from "@/lib/item-kinds";
+import type { PostStatus } from "@/lib/post-status";
 import { createClient } from "@/lib/supabase/server";
 
 export type Post = {
@@ -11,12 +12,13 @@ export type Post = {
   photos: string[];
   ai_image: string | null;
   category: Category;
+  status: PostStatus;
   views: number;
   created_at: string;
 };
 
 const COLUMNS =
-  "id, author_id, title, price, description, photos, ai_image, category, views, created_at";
+  "id, author_id, title, price, description, photos, ai_image, category, status, views, created_at";
 
 // 최신 글 50개를 가져옵니다. 검색어가 있으면 제목에 들어 있는 글만,
 // 분류가 있으면 그 분류의 글만 찾습니다.
