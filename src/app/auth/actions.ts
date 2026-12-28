@@ -4,6 +4,11 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
+// 내 컴퓨터에서는 .env.local의 주소를, Vercel에서는 자동으로 제공되는 배포 주소를 씁니다.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+
 // 폼 아래에 보여줄 결과. email은 실패했을 때 입력값을 되살리는 데 씁니다.
 export type AuthState = {
   error?: string;
@@ -60,7 +65,7 @@ export async function signup(
     email,
     password,
     options: {
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/confirm`,
+      emailRedirectTo: `${siteUrl}/auth/confirm`,
     },
   });
 
