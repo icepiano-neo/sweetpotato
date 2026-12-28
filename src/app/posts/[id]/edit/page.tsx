@@ -32,5 +32,7 @@ async function EditPost({
 
   // Next.js는 이전 화면의 입력값을 보관합니다. 글이 바뀌면 key도 바뀌어
   // 옛 내용이 남지 않은 새 폼이 만들어집니다.
-  return <PostForm key={JSON.stringify(post)} post={post} />;
+  // 조회수는 수시로 바뀌므로 key에서 뺍니다. 넣으면 쓰던 내용이 사라집니다.
+  const key = JSON.stringify({ ...post, views: undefined });
+  return <PostForm key={key} userId={user.id} post={post} />;
 }

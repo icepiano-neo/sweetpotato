@@ -11,3 +11,191 @@ body {
   background: #ffffff;
   color: #1c1917;
 }
+
+/* 무료나눔 문구의 공통 모양: 흐르는 바탕 위로 빛이 지나갑니다. */
+.free {
+  color: var(--free-ink);
+  background:
+    linear-gradient(110deg, transparent 42%, var(--free-shine) 50%, transparent 58%)
+      0 0 / 250% 100%,
+    var(--free-bg) 0 0 / 300% 100%;
+  animation: free-flow 6s linear infinite;
+}
+
+.free-text {
+  font-weight: 900;
+}
+
+.free-bit {
+  display: inline-block;
+  animation: free-twinkle 2.4s ease-in-out infinite;
+}
+
+/* 1. 오로라: 밤하늘에 흐르는 빛 */
+.free-aurora {
+  --free-ink: #ffffff;
+  --free-shine: #ffffff33;
+  --free-bg: linear-gradient(90deg, #1e1b4b, #0f766e, #6d28d9, #1e1b4b);
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 20px #6d28d966;
+}
+.free-aurora .free-text {
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 14px #99f6e4;
+}
+
+/* 2. 벚꽃: 부드러운 분홍 바탕과 명조 글씨 */
+.free-blossom {
+  --free-ink: #9d174d;
+  --free-shine: #ffffffcc;
+  --free-bg: linear-gradient(90deg, #fce7f3, #fbcfe8, #ffe4e6, #fce7f3);
+  border-radius: 1.75rem 0.4rem;
+  box-shadow: inset 0 0 0 2px #f9a8d4;
+}
+.free-blossom .free-text {
+  font-family: "Nanum Myeongjo", AppleMyungjo, Batang, serif;
+}
+.free-blossom .free-bit {
+  animation: free-fall 4s ease-in-out infinite;
+}
+
+/* 3. 황금: 상장 같은 두 줄 테두리 */
+.free-gold {
+  --free-ink: #581c0c;
+  --free-shine: #ffffffd9;
+  --free-bg: linear-gradient(90deg, #fcd34d, #fef3c7, #f59e0b, #fcd34d);
+  border: 4px double #92400e;
+  border-radius: 0.4rem;
+}
+.free-gold .free-text {
+  font-family: "Nanum Myeongjo", AppleMyungjo, Batang, serif;
+  letter-spacing: 0.15em;
+}
+
+/* 4. 네온: 어두운 벽에 켜진 간판 */
+.free-neon {
+  --free-ink: #fdf4ff;
+  --free-shine: #ffffff14;
+  --free-bg: linear-gradient(90deg, #18181b, #2e1065, #18181b);
+  border-radius: 0.75rem;
+  box-shadow:
+    inset 0 0 0 2px #f0abfc,
+    0 0 16px #d946ef99;
+}
+.free-neon .free-text {
+  text-shadow:
+    0 0 6px #f0abfc,
+    0 0 18px #d946ef,
+    0 0 32px #d946ef;
+}
+
+/* 5. 무지개: 흐르는 축제 색 */
+.free-rainbow {
+  --free-ink: #ffffff;
+  --free-shine: #ffffff80;
+  --free-bg: linear-gradient(
+    90deg,
+    #be185d,
+    #c2410c,
+    #15803d,
+    #1d4ed8,
+    #7e22ce,
+    #be185d
+  );
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 3px #fde047,
+    0 6px 18px #be185d66;
+  text-shadow: 0 2px 4px #00000080;
+}
+.free-rainbow .free-bit {
+  animation: free-sway 2s ease-in-out infinite;
+}
+
+/* 6. 바다: 물결 모양과 떠오르는 물방울 */
+.free-ocean {
+  --free-ink: #ffffff;
+  --free-shine: #ffffff59;
+  --free-bg: linear-gradient(90deg, #1e3a8a, #0369a1, #0e7490, #1e3a8a);
+  border-radius: 0.6rem 1.75rem 0.6rem 1.75rem;
+  box-shadow: 0 6px 18px #0369a166;
+}
+.free-ocean .free-text {
+  text-shadow: 0 3px 0 #082f49;
+}
+.free-ocean .free-bit {
+  animation: free-rise 3.6s ease-in-out infinite;
+}
+
+/* 7. 숲: 바느질한 듯한 점선 테두리 */
+.free-forest {
+  --free-ink: #14532d;
+  --free-shine: #ffffffb3;
+  --free-bg: linear-gradient(90deg, #dcfce7, #d9f99d, #bbf7d0, #dcfce7);
+  border: 2px dashed #15803d;
+  border-radius: 1rem;
+}
+.free-forest .free-bit {
+  animation: free-sway 3s ease-in-out infinite;
+}
+
+@keyframes free-flow {
+  from {
+    background-position: 166% 0, 0 0;
+  }
+  to {
+    background-position: -66% 0, 150% 0;
+  }
+}
+
+@keyframes free-twinkle {
+  50% {
+    opacity: 0.4;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes free-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-0.6em);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0.5em, 0.8em) rotate(90deg);
+  }
+}
+
+@keyframes free-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0.6em) scale(0.7);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.8em) scale(1.1);
+  }
+}
+
+@keyframes free-sway {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .free,
+  .free .free-bit {
+    animation: none;
+  }
+}

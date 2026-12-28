@@ -2,6 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DeletePostButton } from "@/components/delete-post-button";
+import { FreeBanner } from "@/components/free-badge";
+import { PhotoGallery } from "@/components/photo-gallery";
+import { ViewCounter } from "@/components/view-counter";
 import { formatDate, formatPrice, getPost } from "@/lib/posts";
 import { getCurrentUser } from "@/lib/supabase/user";
 
@@ -27,9 +30,33 @@ async function PostDetail({
 
   return (
     <article className="mt-6">
-      <h1 className="break-words text-2xl font-bold">{post.title}</h1>
+      <ViewCounter postId={post.id} />
+      {post.photos.length > 0 ? (
+        <PhotoGallery
+          key={post.photos.join()}
+          photos={post.photos}
+          title={post.title}
+        />
+      ) : (
+        post.ai_image && (
+          <figure>
+            <PhotoGallery photos={[post.ai_image]} title={post.title} />
+            <figcaption className="mt-2 text-sm text-stone-500">
+              제목을 보고 AI가 그린 그림이에요. 실제 물건 사진이 아닙니다.
+            </figcaption>
+          </figure>
+        )
+      )}
+
+      <h1 className="mt-6 break-words text-2xl font-bold">{post.title}</h1>
       <p className="mt-1 text-sm text-stone-500">{formatDate(post.created_at)}</p>
-      <p className="mt-4 text-xl font-bold">{formatPrice(post.price)}</p>
+      {post.price === 0 ? (
+        <div className="mt-5">
+          <FreeBanner postId={post.id} />
+        </div>
+      ) : (
+        <p className="mt-4 text-xl font-bold">{formatPrice(post.price)}</p>
+      )}
       <p className="mt-6 whitespace-pre-wrap break-words leading-7">
         {post.description}
       </p>

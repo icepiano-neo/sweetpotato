@@ -21,5 +21,5 @@ async function NewPost() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   // 다른 사람이 로그인하면 이전 사람이 쓰던 내용이 보이지 않게 합니다.
-  return <PostForm key={user.id} />;
+  return <PostForm key={user.id} userId={user.id} />;
 }

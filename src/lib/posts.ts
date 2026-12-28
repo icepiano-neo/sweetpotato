@@ -7,8 +7,14 @@ export type Post = {
   title: string;
   price: number;
   description: string;
+  photos: string[];
+  ai_image: string | null;
+  views: number;
   created_at: string;
 };
+
+const COLUMNS =
+  "id, author_id, title, price, description, photos, ai_image, views, created_at";
 
 // 최신 글 50개를 가져옵니다.
 export async function getPosts(): Promise<Post[]> {
@@ -16,7 +22,7 @@ export async function getPosts(): Promise<Post[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("posts")
-    .select("id, author_id, title, price, description, created_at")
+    .select(COLUMNS)
     .order("id", { ascending: false })
     .limit(50);
 
@@ -33,7 +39,7 @@ export async function getPost(id: string): Promise<Post | null> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("posts")
-    .select("id, author_id, title, price, description, created_at")
+    .select(COLUMNS)
     .eq("id", Number(id))
     .maybeSingle();
 
