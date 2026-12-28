@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/auth/actions";
+import { ChatRefresher } from "@/components/chat-refresher";
+import { getChatStatus } from "@/lib/chats";
 import { getCurrentUser } from "@/lib/supabase/user";
 
 export function Header() {
@@ -23,13 +25,28 @@ async function UserMenu() {
   const user = await getCurrentUser();
 
   if (user) {
+    const { unanswered, latest } = await getChatStatus(user.id);
     return (
-      <div className="flex min-w-0 items-center gap-4 text-sm">
-        <span className="truncate text-stone-600">{user.email}</span>
+      <div className="flex min-w-0 items-center gap-3 text-sm sm:gap-4">
+        <ChatRefresher latest={latest} />
+        <span className="hidden truncate text-stone-600 sm:inline">{user.email}</span>
+        <Link
+          href="/chats"
+          className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-medium hover:underline"
+        >
+          채팅
+          {unanswered > 0 && (
+            <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
+              <span aria-hidden>🔔 </span>
+              <span className="sr-only">답변 필요 </span>
+              {unanswered}
+            </span>
+          )}
+        </Link>
         <form action={logout}>
           <button
             type="submit"
-            className="whitespace-nowrap rounded-lg border border-stone-300 px-4 py-2 font-medium hover:bg-stone-100"
+            className="whitespace-nowrap rounded-lg border border-stone-300 px-3 py-2 font-medium sm:px-4 hover:bg-stone-100"
           >
             로그아웃
           </button>

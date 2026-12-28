@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { DeletePostButton } from "@/components/delete-post-button";
 import { FreeBanner } from "@/components/free-badge";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { PostChats } from "@/components/post-chats";
 import { ViewCounter } from "@/components/view-counter";
 import { formatDate, formatPrice, getPost } from "@/lib/posts";
 import { getCurrentUser } from "@/lib/supabase/user";
@@ -73,6 +74,9 @@ async function PostDetail({
           <DeletePostButton id={post.id} />
         </div>
       )}
-    </article>
+
+      <section className="mt-8 border-t border-stone-200 pt-6">
+        <PostChats post={post} userId={user?.id} />
+      </section>    </article>
   );
 }

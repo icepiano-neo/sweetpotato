@@ -28,7 +28,7 @@ export function DeletePostButton({ id }: { id: number }) {
 
   return (
     <form action={formAction} className="flex flex-wrap items-center gap-2 text-sm">
-      <span>정말 삭제할까요? 되돌릴 수 없어요.</span>
+      <span>정말 삭제할까요? 받은 채팅도 함께 지워지고 되돌릴 수 없어요.</span>
       <button
         type="submit"
         disabled={pending}

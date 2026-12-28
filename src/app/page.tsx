@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -6,7 +7,7 @@ import { MarketStall } from "@/components/market-stall";
 import { imageUrl } from "@/lib/images";
 import { formatDate, formatPrice, getPosts, type Post } from "@/lib/posts";
 
-export default function Home() {
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto w-full max-w-3xl px-5 py-10">
       <MarketStall>
@@ -19,19 +20,64 @@ export default function Home() {
         </Link>
       </MarketStall>
       <Suspense fallback={<p className="py-10 text-stone-500">불러오는 중...</p>}>
-        <PostList />
+        <SearchBox searchParams={searchParams} />
+        <PostList searchParams={searchParams} />
       </Suspense>
     </main>
   );
 }
 
-async function PostList() {
-  const posts = await getPosts();
+type SearchProps = Pick<PageProps<"/">, "searchParams">;
+
+// 주소의 ?q=검색어 를 읽습니다. 제목이 최대 60자라 검색어도 60자까지만 씁니다.
+async function readSearch(searchParams: SearchProps["searchParams"]) {
+  const { q } = await searchParams;
+  return typeof q === "string" ? q.trim().slice(0, 60) : "";
+}
+
+async function SearchBox({ searchParams }: SearchProps) {
+  const search = await readSearch(searchParams);
+
+  return (
+    <Form action="/" role="search" className="mb-6 flex gap-2">
+      <input
+        // 검색어가 바뀌면 입력칸도 새 검색어로 바뀝니다.
+        key={search}
+        type="search"
+        name="q"
+        defaultValue={search}
+        maxLength={60}
+        aria-label="제목으로 검색"
+        placeholder="제목으로 검색"
+        className="min-w-0 flex-1 rounded-lg border border-stone-300 px-4 py-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+      />
+      <button
+        type="submit"
+        className="shrink-0 rounded-lg border border-brand px-5 py-3 font-bold text-brand hover:bg-brand hover:text-white"
+      >
+        검색
+      </button>
+    </Form>
+  );
+}
+
+async function PostList({ searchParams }: SearchProps) {
+  const search = await readSearch(searchParams);
+  const posts = await getPosts(search);
 
   if (posts.length === 0) {
     return (
-      <p className="py-16 text-center text-stone-500">
-        아직 거래글이 없어요. 첫 글을 올려 보세요.
+      <p className="break-words py-16 text-center text-stone-500">
+        {search ? (
+          <>
+            제목에 “{search}”이(가) 들어간 글이 없어요.{" "}
+            <Link href="/" className="text-brand underline">
+              전체 글 보기
+            </Link>
+          </>
+        ) : (
+          "아직 거래글이 없어요. 첫 글을 올려 보세요."
+        )}
       </p>
     );
   }
@@ -48,7 +94,8 @@ async function PostList() {
             <div className="min-w-0 flex-1">
               <h2 className="break-words text-lg">{post.title}</h2>
               {post.price === 0 ? (
-                <p className="mt-2">
+                <p className="mt-1 flex items-center justify-between gap-3 font-bold">
+                  0원
                   <FreeBadge postId={post.id} />
                 </p>
               ) : (

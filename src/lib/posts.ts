@@ -16,15 +16,22 @@ export type Post = {
 const COLUMNS =
   "id, author_id, title, price, description, photos, ai_image, views, created_at";
 
-// 최신 글 50개를 가져옵니다.
-export async function getPosts(): Promise<Post[]> {
+// 최신 글 50개를 가져옵니다. 검색어가 있으면 제목에 들어 있는 글만 찾습니다.
+export async function getPosts(search = ""): Promise<Post[]> {
   await io();
   const supabase = await createClient();
-  const { data, error } = await supabase
+  let query = supabase
     .from("posts")
     .select(COLUMNS)
     .order("id", { ascending: false })
     .limit(50);
+  if (search) {
+    // *나 ( 같은 특수 기호도 글자 그대로 찾도록 앞에 \를 붙입니다.
+    const literal = search.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+    // imatch: 대소문자를 구분하지 않고 찾기
+    query = query.filter("title", "imatch", literal);
+  }
+  const { data, error } = await query;
 
   if (error) throw new Error(`거래글 목록을 불러오지 못했습니다: ${error.message}`);
   return data;
