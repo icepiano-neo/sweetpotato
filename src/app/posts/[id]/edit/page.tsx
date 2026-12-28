@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ParallaxComponent } from "@/components/ui/parallax-scrolling";
 import { PostForm } from "@/components/post-form";
 import { getPost } from "@/lib/posts";
 import { getCurrentUser } from "@/lib/supabase/user";
 
 export const metadata: Metadata = { title: "글 수정 | SweetPotato" };
 
-export default function EditPostPage({ params }: PageProps<"/posts/[id]/edit">) {
+export default function EditPostPage({
+  params,
+}: PageProps<"/posts/[id]/edit">) {
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-10">
-      <h1 className="mb-8 text-2xl font-bold">글 수정</h1>
-      <Suspense>
-        <EditPost params={params} />
-      </Suspense>
-    </main>
+    <>
+      <ParallaxComponent compact title="글 수정" />
+      <main className="mx-auto w-full max-w-2xl px-5 py-10">
+        <Suspense>
+          <EditPost params={params} />
+        </Suspense>
+      </main>
+    </>
   );
 }
 

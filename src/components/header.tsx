@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/supabase/user";
 
 export function Header() {
   return (
-    <header className="border-b border-stone-200">
+    <header className="sticky top-0 z-40 bg-cream/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link href="/" className="shrink-0 text-xl font-extrabold text-brand">
           🍠 SweetPotato

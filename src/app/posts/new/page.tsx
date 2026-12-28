@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ParallaxComponent } from "@/components/ui/parallax-scrolling";
 import { PostForm } from "@/components/post-form";
 import { getCurrentUser } from "@/lib/supabase/user";
 
@@ -8,12 +9,14 @@ export const metadata: Metadata = { title: "글쓰기 | SweetPotato" };
 
 export default function NewPostPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-10">
-      <h1 className="mb-8 text-2xl font-bold">내 물건 팔기</h1>
-      <Suspense>
-        <NewPost />
-      </Suspense>
-    </main>
+    <>
+      <ParallaxComponent compact title="내 물건 팔기" />
+      <main className="mx-auto w-full max-w-2xl px-5 py-10">
+        <Suspense>
+          <NewPost />
+        </Suspense>
+      </main>
+    </>
   );
 }
 

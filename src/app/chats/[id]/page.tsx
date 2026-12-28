@@ -17,16 +17,16 @@ export default function ChatPage({ params }: PageProps<"/chats/[id]">) {
       <Link href="/chats" className="text-sm text-stone-600 hover:underline">
         ← 채팅 목록으로
       </Link>
-      <Suspense fallback={<p className="py-10 text-stone-500">불러오는 중...</p>}>
+      <Suspense
+        fallback={<p className="py-10 text-stone-500">불러오는 중...</p>}
+      >
         <ChatRoom params={params} />
       </Suspense>
     </main>
   );
 }
 
-async function ChatRoom({
-  params,
-}: Pick<PageProps<"/chats/[id]">, "params">) {
+async function ChatRoom({ params }: Pick<PageProps<"/chats/[id]">, "params">) {
   const { id } = await params;
   const user = await getCurrentUser();
   if (!user) redirect("/login");

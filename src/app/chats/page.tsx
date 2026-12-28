@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ParallaxComponent } from "@/components/ui/parallax-scrolling";
 import { ChatList } from "@/components/chat-list";
 import { getChats, type Chat } from "@/lib/chats";
 import { getCurrentUser } from "@/lib/supabase/user";
@@ -10,12 +11,14 @@ export const metadata: Metadata = { title: "채팅 | SweetPotato" };
 
 export default function ChatsPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-10">
-      <h1 className="mb-8 text-2xl font-bold">채팅</h1>
-      <Suspense fallback={<p className="text-stone-500">불러오는 중...</p>}>
-        <MyChats />
-      </Suspense>
-    </main>
+    <>
+      <ParallaxComponent compact title="채팅" />
+      <main className="mx-auto w-full max-w-2xl px-5 py-10">
+        <Suspense fallback={<p className="text-stone-500">불러오는 중...</p>}>
+          <MyChats />
+        </Suspense>
+      </main>
+    </>
   );
 }
 

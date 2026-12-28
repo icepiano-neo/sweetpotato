@@ -4,12 +4,21 @@
 @theme {
   --color-brand: #8b3a62;
   --color-brand-dark: #6f2c4d;
+  --color-cream: #fdf6ec;
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 body {
-  background: #ffffff;
+  background: var(--color-cream);
   color: #1c1917;
+}
+
+/* 크림색 바탕에서도 입력칸은 하얗게 보이게 합니다. */
+@layer base {
+  input,
+  textarea {
+    background: #ffffff;
+  }
 }
 
 /* 무료나눔 문구의 공통 모양: 흐르는 바탕 위로 빛이 지나갑니다. */

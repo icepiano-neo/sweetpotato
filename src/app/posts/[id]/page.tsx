@@ -60,7 +60,9 @@ async function PostDetail({
         </figure>
       )}
 
-      <h1 className="mt-6 break-words text-2xl font-bold">{post.title}</h1>
+      <h1 className="mt-6 break-words text-3xl font-black tracking-tight">
+        {post.title}
+      </h1>
       <p className="mt-2 flex items-center gap-2 text-sm text-stone-500">
         <StatusBadge status={post.status} />
         {formatDate(post.created_at)}
